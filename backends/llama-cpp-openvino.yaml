@@ -11,7 +11,6 @@
 #
 # The image is ghcr.io/secondof9/llama-cpp-openvino-backend:main (public — no credentials required).
 - name: "llama-cpp-openvino"
-  alias: "llama-cpp"
   license: mit
   description: |
     llama.cpp gRPC backend for LocalAI with Intel OpenVINO acceleration (CPU/iGPU/dGPU/NPU)

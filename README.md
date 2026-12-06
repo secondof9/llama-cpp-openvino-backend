@@ -116,17 +116,32 @@ docker run -d \
 ```
 
 #### 3. In Model Configuration YAML (Per-Model Override)
-If you want individual models to target different devices (for example, run one model on `GPU` and another on `NPU` or `CPU`), specify them in your model's YAML file (e.g. `models/my-model.yaml`):
+If you want individual models to target different devices (for example, run one model on `GPU` and another on `NPU` or `CPU`), specify them in your model's YAML file:
 
+**Intel GPU example (`models/qwen-gpu.yaml`):**
 ```yaml
-name: my-model
+name: qwen-gpu
 backend: llama-cpp-openvino
 parameters:
-  model: my-model.gguf
-environment:
-  - "GGML_OPENVINO_DEVICE=GPU"
-  - "GGML_OPENVINO_STATEFUL_EXECUTION=1"
+  model: Qwen3-4B-Q4_K_M.gguf
+context_size: 4096
+env:
+  GGML_OPENVINO_DEVICE: "GPU"
 ```
+
+**Intel NPU example (`models/llama-3.2-1b-npu.yaml`):**
+```yaml
+name: llama-3.2-1b-npu
+backend: llama-cpp-openvino
+parameters:
+  model: Llama-3.2-1B-Instruct-Q4_K_M.gguf
+context_size: 512 # NPU works best with a smaller context
+env:
+  GGML_OPENVINO_DEVICE: "NPU"
+  GGML_OPENVINO_COMPILED_MODEL_CACHE_DIR: "/tmp/ov-cache"
+```
+
+*(Tip: for NPU models, setting `GGML_OPENVINO_COMPILED_MODEL_CACHE_DIR` to a persistent directory avoids recompiling the model on every load.)*
 
 #### 4. In a `.env` File
 If you run LocalAI via `docker-compose` or directly on a host with systemd / CLI, you can place them in a `.env` file:
